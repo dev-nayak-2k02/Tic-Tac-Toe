@@ -80,6 +80,7 @@ const board = document.querySelector(".board");
 const squares = document.querySelectorAll(".squares");
 const msg = document.querySelector(".message");
 const restartBtn = document.querySelector(".restart-btn");
+
 const winningPatterns = [
   [0, 1, 2],
   [3, 4, 5],
@@ -90,6 +91,7 @@ const winningPatterns = [
   [0, 4, 8],
   [2, 4, 6],
 ];
+
 const players = ["X", "O"];
 
 let currentPlayer = players[0];
