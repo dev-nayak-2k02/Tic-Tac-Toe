@@ -124,3 +124,10 @@
 
 
 
+const board = document.querySelector('.board');
+const squares = document.querySelectorAll('.squares');
+const msg = document.querySelector('.message');
+const restartBtn = document.querySelector('.restart-btn');
+
+let currentPlayer = ['X','O'];
+
