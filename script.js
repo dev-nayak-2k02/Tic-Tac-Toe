@@ -81,6 +81,11 @@ const squares = document.querySelectorAll(".squares");
 const msg = document.querySelector(".message");
 const restartBtn = document.querySelector(".restart-btn");
 
+const players = ["X", "O"];
+
+let currentPlayer = players[0];
+msg.textContent = `X's turn`;
+
 const winningPatterns = [
   [0, 1, 2],
   [3, 4, 5],
@@ -91,11 +96,6 @@ const winningPatterns = [
   [0, 4, 8],
   [2, 4, 6],
 ];
-
-const players = ["X", "O"];
-
-let currentPlayer = players[0];
-msg.textContent = `X's turn`;
 
 for (let i = 0; i < squares.length; i++) {
   squares[i].addEventListener("click", () => {
@@ -110,10 +110,10 @@ for (let i = 0; i < squares.length; i++) {
       return;
     }
 
-    if (checkTie()) {
-      msg.textContent = `The game is a tie, Start a new game`;
-      return;
-    }
+    // if (checkTie()) {
+    //   msg.textContent = `The game is a tie, Start a new game`;
+    //   return;
+    // }
 
     currentPlayer = currentPlayer === players[0] ? players[1] : players[0];
 
@@ -139,11 +139,11 @@ function checkWinner(currentPlayer) {
   return false;
 }
 
-function checkTie() {
-  for (let i = 0; i < squares.length; i++) {
-    if (squares[i].textContent === "") {
-      return false;
-    }
-  }
-  return true;
-}
+// function checkTie() {
+//   for (let i = 0; i < squares.length; i++) {
+//     if (squares[i].textContent === "") {
+//       return false;
+//     }
+//   }
+//   return true;
+// }
