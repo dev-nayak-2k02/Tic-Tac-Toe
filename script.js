@@ -93,7 +93,7 @@ const winningPatterns = [
 const players = ["X", "O"];
 
 let currentPlayer = players[0];
-msg.textContent = `X's turn`
+msg.textContent = `X's turn`;
 
 for (let i = 0; i < squares.length; i++) {
   squares[i].addEventListener("click", () => {
@@ -103,29 +103,45 @@ for (let i = 0; i < squares.length; i++) {
 
     squares[i].textContent = currentPlayer;
 
-    if(checkWinner(currentPlayer)){
-        msg.textContent = `${currentPlayer} is the winner, start new game`;
-        return
+    if (checkWinner(currentPlayer)) {
+      msg.textContent = `${currentPlayer} is the winner, start new game`;
+      return;
     }
 
-    currentPlayer = currentPlayer === players[0]? players[1]:players[0];
-    
-    if(currentPlayer === 'X'){
-        msg.textContent = `X's turn`;
+    if (checkTie()) {
+      msg.textContent = `The game is a tie, Start a new game`;
+      return;
+    }
+
+    currentPlayer = currentPlayer === players[0] ? players[1] : players[0];
+
+    if (currentPlayer === "X") {
+      msg.textContent = `X's turn`;
     } else {
-        msg.textContent = `O's turn`
+      msg.textContent = `O's turn`;
     }
   });
 }
 
-
-function checkWinner(currentPlayer){
-    for(let i=0; i<winningPatterns.length; i++){
-        const[a, b, c] = winningPatterns[i];
-        if(squares[a] === currentPlayer && squares[b] === currentPlayer && squares[c] === currentPlayer){
-            return true
-        }
+function checkWinner(currentPlayer) {
+  for (let i = 0; i < winningPatterns.length; i++) {
+    const [a, b, c] = winningPatterns[i];
+    if (
+      squares[a] === currentPlayer &&
+      squares[b] === currentPlayer &&
+      squares[c] === currentPlayer
+    ) {
+      return true;
     }
-    return false
+  }
+  return false;
 }
 
+function checkTie() {
+  for (let i = 0; i < squares.length; i++) {
+    if (squares[i].textContent === "") {
+      return false;
+    }
+  }
+  return true;
+}
