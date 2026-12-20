@@ -47,6 +47,7 @@ for (let i = 0; i < squares.length; i++) {
   });
 }
 
+//check winner
 function checkWinner(currentPlayer){
     for(let i=0; i<winningPatterns.length; i++){
         const[a,b,c] = winningPatterns[i];
@@ -60,6 +61,7 @@ function checkWinner(currentPlayer){
     return false;
 }
 
+//check tie 
 function checkTie() {
   for (let i = 0; i < squares.length; i++) {
     if (squares[i].textContent === "") {
@@ -69,6 +71,7 @@ function checkTie() {
   return true;
 }
 
+//click on button to restart
 restartBtn.addEventListener('click', ()=>{
     for(let i=0; i<squares.length; i++){
         squares[i].textContent = ''
